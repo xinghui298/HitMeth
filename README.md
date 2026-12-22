@@ -282,3 +282,7 @@ python read-level/soft_vote.py -i HitMeth.sites/ -o HitMeth.vote.bed --mode prob
 - **Stale `.fai`:** the code only checks that `<ref>.fai` exists. After editing a FASTA header or padding a reference, delete the old `.fai` and run `samtools faidx` again.
 - **Model compatibility:** use the `--window-size`, `--kmer-k`, and model checkpoint combination that was used during training. Site-level inference rejects checkpoints whose `input_dim` does not match `15 + 4 * (2 * kmer_k + 1) + 1` and requires the checkpoint to contain the `scaler`.
 - **Data scope:** the repository includes the small test dataset in `small_data/`. Full-scale training data (whole-genome reference, full BAMs, full bisulfite coverage files, and evaluation truth sets) must be supplied separately.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
