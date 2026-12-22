@@ -1,5 +1,7 @@
 # HitMeth
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25533702.svg)](https://doi.org/10.5281/zenodo.25533702)
+
 HitMeth is a two-stage deep-learning pipeline for CpG methylation (5mC) detection from PacBio HiFi/CCS reads.
 
 1. **Read-level model** predicts 5mC at CpG sites on each read from DNA sequence and polymerase kinetics (IPD/PW), producing a modified BAM (MM/ML tags) and per-read site logits.
@@ -286,3 +288,11 @@ python read-level/soft_vote.py -i HitMeth.sites/ -o HitMeth.vote.bed --mode prob
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+## Citation
+
+If you use HitMeth, please cite this release:
+
+xinghui298. (2026). *HitMeth: two-stage deep learning for 5mC detection from PacBio HiFi reads* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25533703
+
+For all versions, use the concept DOI: https://doi.org/10.5281/zenodo.25533702
