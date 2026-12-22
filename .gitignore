@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Snakemake
+.snakemake/
+
+# Generated analysis outputs
+prepare-train/logs/
+prepare-train/results/
+prepare-train/tmp/
+test_output/
+
+# Generated inference outputs in the repository root
+/HitMeth.bam
+/HitMeth.bam.bai
+/HitMeth.sites/
+/HitMeth.bed
+
+# small_data/ is intentionally committed as test data.

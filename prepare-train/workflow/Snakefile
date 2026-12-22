@@ -1,0 +1,24 @@
+# Snakefile - 主入口
+
+# 设置工作目录为 workflow 所在目录
+import os
+
+# 包含配置文件
+configfile: "config/config.yaml"
+
+# 包含公共函数（必须在规则之前）
+include: "rules/common.smk"
+
+# 包含各功能模块
+include: "rules/alignment.smk"
+include: "rules/extract.smk"
+include: "rules/filter.smk"
+include: "rules/label.smk"
+include: "rules/merge.smk"
+include: "rules/pt.smk"
+
+# 最终目标
+rule all:
+    input:
+        train_pt_dir,
+        valid_pt_dir

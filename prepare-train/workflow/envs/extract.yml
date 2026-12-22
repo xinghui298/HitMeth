@@ -1,0 +1,12 @@
+name: extract
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.8
+  - tqdm
+  - statsmodels
+  - numpy
+  - pysam
+  - pytorch

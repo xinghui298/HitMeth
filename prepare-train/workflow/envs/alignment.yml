@@ -1,0 +1,8 @@
+name: alignment
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - pbmm2=1.17.0
+  - samtools=1.23.1

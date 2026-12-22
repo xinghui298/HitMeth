@@ -1,0 +1,116 @@
+# 实验名称（输出目录）
+experiment: "21_read_test1_float"
+
+# 参考基因组
+reference: "resources/reference/hg38.fa"
+
+# BAM 文件（原始输入）
+samples:
+  HG002: "resources/bam/HG002/m64008_201124_002822.ccs.bam"
+  PCR:   "resources/bam/PCR/HRR1143981.bam"
+  MSssl: "resources/bam/MSssl/HRR1143982.bam"
+
+# Cov 文件（来自 Bismark）
+cov_file: "resources/bis/CpG.gz.bismark.zero.cov"
+
+# 特征提取参数
+window_size: 21
+extract_threads: 32
+norm_method: "per_read_global"   # 可选: per_read_global, window_global, g_based
+
+# ---------- 甲基化参考文件筛选（methyl_filter.py）----------
+train_chromosomes:
+  - "chr3"
+  - "chr4"
+  - "chr5"
+  - "chr6"
+  - "chr7"
+  - "chr8"
+  - "chr9"
+  - "chr10"
+  - "chr11"
+  - "chr12"
+  - "chr13"
+  - "chr14"
+  - "chr15"
+  - "chr16"
+  - "chr17"
+  - "chr18"
+  - "chr19"
+  - "chr20"
+  - "chr21"
+  - "chr22"
+
+valid_chromosome: "chr2"
+
+train_meth_filter:
+  min_total: 55
+  min_meth: 100
+
+train_unmeth_filter:
+  min_total: 55
+  max_meth: 0
+
+valid_meth_filter:
+  min_total: 55
+  min_meth: 100
+
+valid_unmeth_filter:
+  min_total: 55
+  max_meth: 0
+
+# ---------- PCR/MSssl 拆分所用的染色体分组 ----------
+autosomes_chr1_22:
+  - "chr1"
+  - "chr2"
+  - "chr3"
+  - "chr4"
+  - "chr5"
+  - "chr6"
+  - "chr7"
+  - "chr8"
+  - "chr9"
+  - "chr10"
+  - "chr11"
+  - "chr12"
+  - "chr13"
+  - "chr14"
+  - "chr15"
+  - "chr16"
+  - "chr17"
+  - "chr18"
+  - "chr19"
+  - "chr20"
+  - "chr21"
+  - "chr22"
+
+sex_chromosomes:
+  - "chrX"
+
+# ---------- 抽样数量 ----------
+# PCR 和 MSssl 在 label 阶段直接抽样（label_and_sample.py）
+train_sample_sizes:
+  PCR:   10000000
+  MSssl: 10000000
+
+valid_sample_sizes:
+  PCR:   1000000
+  MSssl: 1000000
+
+# HG002 不抽样，直接全部保留（无需配置）
+
+# ---------- 预处理分块大小（每个分片的样本数）----------
+chunk_size: 500000
+
+# ---------- 各规则使用的线程数 ----------
+threads:
+  pbmm2_index:     32
+  pbmm2_align:     32
+  samtools_sort:   32
+  extract:         32
+  filter:          4
+  meth_train:      4
+  meth_valid:      4
+  meth_all:        32
+  sample_merge:    32
+  preprocess:      4
