@@ -1,0 +1,20 @@
+{
+  "title": "HitMeth: two-stage deep learning for 5mC detection from PacBio HiFi reads",
+  "description": "HitMeth is a two-stage deep-learning pipeline for CpG methylation (5mC) detection from PacBio HiFi/CCS reads. The read-level model predicts per-read CpG methylation from sequence and polymerase kinetics, producing a modified BAM with MM/ML tags and per-read site logits. The site-level model combines these logits with local genomic and k-mer features to produce per-site methylation probabilities.",
+  "creators": [
+    {
+      "name": "xinghui298"
+    }
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "5mC",
+    "DNA methylation",
+    "PacBio HiFi",
+    "deep learning",
+    "modBAM"
+  ]
+}
